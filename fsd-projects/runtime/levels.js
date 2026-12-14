@@ -38,7 +38,7 @@ const LEVELS = [
         hp: 0,
       },
 
-      { type: "goal", kind: "flag", x: 3000, y: groundY },
+      { type: "goal", kind: "flag", x: 1000, y: groundY },
     ],
   },
   {
@@ -46,7 +46,7 @@ const LEVELS = [
     speed: 3,
     gameObjects: [
       { type: "obstacle", kind: "spikes", x: 1600, y: groundY },
-      { type: "enemy", kind: "bug", x: 1600, y: groundY },
+      { type: "enemy", kind: "spaceShip", x: 1600, y: groundY },
       { type: "powerup", kind: "healthUp", x: 1600, y: groundY - 50 },
       {
         type: "platform",
@@ -152,7 +152,25 @@ const DEFAULT_VALUES = {
       hp: 3,
       collect: false,
     },
+    spaceShip: {
+      imageUrl: "images/interactable/appropriateSpaceShips.org (1).png",
+      width: 275,
+      height: 175,
+      hitWidth: 75,
+      hitHeight: 75,
+      speedX: 0,
+      speedY: 0,
+      minY: 0,
+      maxY: groundY - 75,
+      contactHealthChange: -30,
+      contactScoreChange: 0,
+      projectileHealthChange: 0,
+      projectileScoreChange: 50,
+      hp: 3,
+      collect: false,
+    },
   },
+  
   powerup: {
     healthUp: {
       imageUrl: "images/interactable/health-up.png",
