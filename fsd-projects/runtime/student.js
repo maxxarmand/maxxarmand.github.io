@@ -1,3 +1,5 @@
+var bossOffScreen = 0;
+
 function moveScenery() {
    // TODO 2: Move background scenery based on current level speed
   for(var i = 0; i < scenery.building.instances.length; i++){
@@ -13,8 +15,17 @@ function moveScenery() {
     if(lampInstance.x + lampInstance.width < 0 ){
       lampInstance.x = scenery.lamp.loopWidth
     }
+    
   }
-  
+  for (var i = 0; i < scenery.ground.instances.length; i++) {
+   var groundInstance = scenery.ground.instances[i];
+   groundInstance.x -= currentLevel.speed;
+
+   if (groundInstance.x + groundInstance.width <= 0) {
+ 	groundInstance.x += groundInstance.width * 2;
+   }
+ }
+
  
 }
 
@@ -60,7 +71,20 @@ function moveGameObjects(objectList) {
   for(var i = 0; i < objectList.length; i++){
     var currentObject = objectList[i];
     currentObject.x += currentObject.speedX - currentLevel.speed
+    if(currentObject.x + currentObject.width < 0){
+      bossOffScreen++;
+    }
+
+    if(currentObject.type === "enemy" && currentObject.x + currentObject.width < 0){
+      currentObject.x = canvas.width
+      if(bossOffScreen % 2 === 0){
+        currentObject.y = 100
+      }else{
+       currentObject.y = 200 
+      }
+    }
   }
+
 }
 
 function handleProjectileCollisions() {
@@ -71,6 +95,10 @@ function handleProjectileCollisions() {
       var currentProjectile = projectiles[j]
       if(isCollidingWithProjectile(currentObject , currentProjectile)){
         handleProjectileObjectCollision(j, i)
+        console.log("hit ",currentObject.kind,currentObject.hp)
+        if(currentObject.kind === "spaceShip" && currentObject.hp <= 0){
+          player.winConditionMet = true
+        }
       }
     }
   }
@@ -86,6 +114,11 @@ function handleHallebotGenericCollisions() {
           handleHallebotGenericCollision(i)
         }
       }
+ // start the death animation once health runs out
+  if (health <= 0 && currentAnimationType !== animationTypes.frontDeath) {
+    currentAnimationType = animationTypes.frontDeath;
+    frameIndex = 0;
+  }
 
   }
 
@@ -95,7 +128,7 @@ function triggerLevelTransition() {
   currentLevelIndex ++;
   gameObjects = [];
 
-  if(currentLevelIndex >= LEVELS.length){
+  if(currentLevelIndex >= LEVELS.length ){
     player.winConditionMet = true
   } else {
     currentLevel = LEVELS[currentLevelIndex];
