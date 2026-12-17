@@ -75,10 +75,10 @@ function moveGameObjects(objectList) {
       bossOffScreen++;
     }
 
-    if(currentObject.type === "enemy" && currentObject.x + currentObject.width < 0){
+    if(currentObject.type === "enemy" && currentObject.kind === "spaceShip"&& currentObject.x + currentObject.width < 0){
       currentObject.x = canvas.width
       if(bossOffScreen % 2 === 0){
-        currentObject.y = 100
+        currentObject.y = 300
       }else{
        currentObject.y = 200 
       }

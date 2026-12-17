@@ -36,7 +36,12 @@ const LEVELS = [
       { type: "obstacle", kind: "spikes", x: 2100, y: groundY },
       { type: "obstacle", kind: "spikes", x: 2150, y: groundY },
 
-      { type: "enemy", kind: "bug", x: 1600, y: groundY },
+
+      { type: "enemy", kind: "meteor", x: 3600, y: groundY - 110 },
+      { type: "enemy", kind: "meteor", x: 3800, y: groundY - 110 },
+      { type: "enemy", kind: "meteor", x: 4600, y: groundY - 110 },
+      { type: "enemy", kind: "meteor", x: 3000, y: groundY - 110 },
+      { type: "enemy", kind: "meteor", x: 3900, y: groundY - 110 },
       { type: "powerup", kind: "healthUp", x: 1400, y: groundY - 50 },
       {
         type: "platform",
@@ -62,11 +67,43 @@ const LEVELS = [
       { type: "platform", kind: "basicPlatform", x: 2000, y: groundY - 80 },
 
 
-      { type: "goal", kind: "flag", x: 3000, y: groundY },
+      { type: "goal", kind: "flag", x: 2500, y: groundY },
     ],
   },
   {
     name: "Level 2",
+    speed: 3,
+    gameObjects: [
+      { type: "obstacle", kind: "spikes", x: 900, y: groundY -200 },
+      { type: "obstacle", kind: "spikes", x: 1200, y: groundY -200 },
+      { type: "obstacle", kind: "spikes", x: 1500, y: groundY -200 },
+      { type: "enemy", kind: "bot", x: 1600, y: groundY },
+      { type: "enemy", kind: "bot", x: 1615, y: groundY },
+      { type: "enemy", kind: "bot", x: 1630, y: groundY },
+      { type: "enemy", kind: "bot", x: 1630, y: groundY-200 },
+
+      { type: "powerup", kind: "healthUp", x: 1400, y: groundY - 100 },
+      
+      { type: "platform", kind: "basicPlatform", x: 800, y: groundY - 160 },
+      { type: "platform", kind: "basicPlatform", x: 600, y: groundY - 160 },
+      { type: "platform", kind: "basicPlatform", x: 1000, y: groundY - 160 },
+      { type: "platform", kind: "basicPlatform", x: 1200, y: groundY - 160 },
+      { type: "platform", kind: "basicPlatform", x: 1400, y: groundY - 160 },
+      {
+        type: "platform",
+        kind: "basicPlatform",
+        x: 400,
+        y: groundY - 90,
+        contactHealthChange: -10,
+      },
+      
+
+      { type: "goal", kind: "flag", x: 2250, y: groundY },
+    
+    ],
+  },
+  {
+    name: "Level 3",
     speed: 3,
     gameObjects: [
       { type: "obstacle", kind: "spikes", x: 1600, y: groundY },
@@ -96,39 +133,7 @@ const LEVELS = [
       },
 
       //{ type: "goal", kind: "flag", x: 2250, y: groundY },
-    ],
-  },
-  {
-    name: "Level 3",
-    speed: 10,
-    gameObjects: [
-      { type: "obstacle", kind: "spikes", x: 1600, y: groundY },
-      { type: "enemy", kind: "bug", x: 1600, y: groundY },
-      { type: "powerup", kind: "healthUp", x: 1400, y: groundY - 50 },
-      {
-        type: "platform",
-        kind: "basicPlatform",
-        x: 800,
-        y: groundY - 100,
-        contactHealthChange: -5,
-      },
-      { type: "platform", kind: "basicPlatform", x: 600, y: groundY - 60 },
-      {
-        type: "platform",
-        kind: "basicPlatform",
-        x: 1000,
-        y: groundY - 40,
-        contactHealthChange: -10,
-      },
-      {
-        type: "platform",
-        kind: "basicPlatform",
-        x: 1200,
-        y: groundY - 80,
-        hp: 0,
-      },
-
-      { type: "goal", kind: "flag", x: 2250, y: groundY },
+    
     ],
   },
 ];
@@ -142,8 +147,8 @@ const DEFAULT_VALUES = {
   obstacle: {
     spikes: {
       imageUrl: "images/interactable/spikes.png",
-      width: 48,
-      height: 48,
+      width: 68,
+      height: 68,
       hitWidth: 40,
       hitHeight: 44,
       speedX: 0,
@@ -180,8 +185,8 @@ const DEFAULT_VALUES = {
       imageUrl: "images/interactable/appropriateSpaceShips.org (1).png",
       width: 275,
       height: 175,
-      hitWidth: 75,
-      hitHeight: 75,
+      hitWidth: 275,
+      hitHeight: 175,
       speedX: -2,
       speedY: 0,
       minY: 0,
@@ -193,15 +198,49 @@ const DEFAULT_VALUES = {
       hp: 8,
       collect: false,
     },
+    meteor: {
+      imageUrl: "images/interactable/MEATeor (1).png",
+      width: 95,
+      height: 75,
+      hitWidth: 95,
+      hitHeight: 75,
+      speedX: -5,
+      speedY: 0,
+      minY: 0,
+      maxY: groundY - 75,
+      contactHealthChange: -30,
+      contactScoreChange: 0,
+      projectileHealthChange: 0,
+      projectileScoreChange: 50,
+      hp: 1,
+      collect: false,
+    },
+    bot: {
+      imageUrl: "images/interactable/timsweensupporter (1).png",
+      width: 95,
+      height: 75,
+      hitWidth: 95,
+      hitHeight: 75,
+      speedX: -3,
+      speedY: 0,
+      minY: 0,
+      maxY: groundY - 75,
+      contactHealthChange: -30,
+      contactScoreChange: 0,
+      projectileHealthChange: 0,
+      projectileScoreChange: 50,
+      hp: 3,
+      collect: false,
+    },
   },
   
   powerup: {
     healthUp: {
       imageUrl: "images/interactable/health-up.png",
-      width: 162,
-      height: 102,
-      hitWidth: 32,
-      hitHeight: 32,
+      width: 42,
+      height: 52,
+      hitWidth: 42,
+      hitHeight: 52,
       speedX: 0,
       speedY: 0,
       minY: 0,

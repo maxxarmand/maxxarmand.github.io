@@ -1,7 +1,7 @@
 // === STUDENT SETTINGS ===
 // You can change these colors:
 const THEME = {
-  upperBackground: "midnightblue",
+  upperBackground: "black",
   ground: "slategrey",
   lowerBackground: "darkgreen",
 };
@@ -34,9 +34,9 @@ const playerJumpStrength = 12; // this is subtracted from the speedY each jump
 
 const projectileSpeed = 8; // the speed of projectiles
 const projectileDamage = 1; // how much damage a projectile does to an enemy
-const projectileBaseSize = 20; // starting width and height of projectiles (does not actually need to be betweenthe min and max if students want the projectile to start bigger or smaller)
-const projectileMinSize = 15; // minimum width and height of projectiles
-const projectileMaxSize = 35; // maximum width and height of projectiles
+const projectileBaseSize = 60; // starting width and height of projectiles (does not actually need to be betweenthe min and max if students want the projectile to start bigger or smaller)
+const projectileMinSize = 50; // minimum width and height of projectiles
+const projectileMaxSize = 70; // maximum width and height of projectiles
 const projectileFlickerRate = 2.5; // the amount of size change per frame for projectile flickering
 
 let score = 0;

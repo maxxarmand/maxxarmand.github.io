@@ -130,7 +130,7 @@ function createProjectile() {
   const projectile = {
     x: player.x + player.width - projectileBaseSize,
     y: player.y + player.height / 2 - projectileBaseSize / 2 - 1,
-    width: projectileBaseSize,
+    width: projectileBaseSize+50,
     height: projectileBaseSize,
   };
   // decide flicker direction based on base size and min/max sizes
